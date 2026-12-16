@@ -53,6 +53,7 @@ resource "aws_cloudfront_distribution" "cdn" {
   enabled             = true
   comment             = "${local.name_prefix} frontend"
   default_root_object = "index.html"
+  web_acl_id          = aws_wafv2_web_acl.cdn.arn
 
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
@@ -83,4 +84,8 @@ resource "aws_cloudfront_distribution" "cdn" {
   }
 
   tags = local.tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
